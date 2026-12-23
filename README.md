@@ -52,11 +52,11 @@ nadie ni sustituye a un inicio de sesión.
 | `tipo` | `texto`, `nota` (texto largo), `numero`, `fecha`, `sino` (casilla) o `lista` (con `opciones`) |
 | `rol` | `nombre`: título de la tarjeta, **obligatorio en uno**. `grupo`: agrupa y filtra, en una `lista` |
 | `icono`, `color`, `etiqueta` | Aspecto de los botones `sino`. Con `color`, al marcarlo se tiñe el borde de la tarjeta |
-| `excluye` | En `sino`: al marcarlo se desmarca ese otro campo |
+| `excluye` | En `sino`: al marcarlo se desmarca ese otro campo, o varios: `['comprado', 'recibido']` |
 | `unidad` | En `numero`: por ejemplo `€` |
 
 `totales` (máximo 5) y `filtros` (máximo 4) admiten `si`, con las condiciones que deben cumplirse
-todas: `si: { pedido: false, comprado: false }`. Un total con `suma: 'precio'` suma; sin `suma`, cuenta.
+todas: `si: { comprado: false, recibido: false }`. Un total con `suma: 'precio'` suma; sin `suma`, cuenta.
 
 Caben bien hasta 5 campos `sino` por tarjeta.
 

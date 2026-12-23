@@ -12,7 +12,7 @@ instalar();
   for (let i = 0; i < 7; i++) { const v = {};
     CONFIG.campos.forEach((c, k) => v[c.id] = c.tipo === 'sino' ? (i + k) % 3 === 0 : c.tipo === 'numero' ? (i + 1) * 12.5 : c.tipo === 'fecha' ? '2026-01-1' + i
       : c.tipo === 'lista' ? c.opciones[i % c.opciones.length] : c.rol === 'nombre' ? 'Elemento de ejemplo ' + (i + 1) : i % 2 ? 'Texto de ejemplo' : '');
-    CONFIG.campos.forEach(c => { if (v[c.id] === true && c.excluye) v[c.excluye] = false; });
+    CONFIG.campos.forEach(c => { if (v[c.id] === true) [].concat(c.excluye || []).forEach(x => v[x] = false); });
     api('', 'crear', { valores: v }); } })();
 """
 

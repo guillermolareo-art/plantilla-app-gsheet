@@ -68,6 +68,14 @@ with sync_playwright() as p:
     ok(err == "CLAVE", "sin la clave correcta no se lee nada")
     pg.click("#refresh"); pg.wait_for_timeout(500)
     ok(pg.evaluate("clave") == "secreta" and pg.locator(".card").count() == antes, "la página pide la clave y entra")
+    # Varios campos excluyentes entre sí
+    f.write_text(construir(RAIZ / "ejemplos/regalos.gs"), encoding="utf-8")
+    pg.goto(f.as_uri())
+    pg.wait_for_selector(".card")
+    for campo in ("comprado", "recibido", "envuelto"):
+        pg.evaluate(f"(()=>{{const x=api('','leer').filas[0];api('','cambiar',{{fila:x.fila,nombre:x.regalo,campo:'{campo}',valor:true}})}})()")
+    x = pg.evaluate("api('','leer').filas[0]")
+    ok([x["comprado"], x["recibido"], x["envuelto"]] == [False, False, True], "excluye con varios campos: solo queda el último")
     nav.close()
 print("RESULTADO:", "todo correcto" if not fallos else f"{len(fallos)} fallo/s")
 sys.exit(bool(fallos))

@@ -231,7 +231,7 @@ document.addEventListener('click', e => {
   else if (d.fg !== undefined){ leerForm(); form[d.fc] = form[d.fc] === d.fg && C.campos.find(c => c.id === d.fc).rol !== 'grupo' ? '' : d.fg; pintarForm(); }
   else if (d.fs){ leerForm(); marcar(form, C.campos.find(c => c.id === d.fs), !form[d.fs]); pintarForm(); }
 });
-function marcar(o, c, v){ o[c.id] = v; if (v && c.excluye) o[c.excluye] = false; }
+function marcar(o, c, v){ o[c.id] = v; if (v) [].concat(c.excluye || []).forEach(x => o[x] = false); }
 function alternar(f, c){
   const v = !f[c.id], nombre = f[rol('nombre').id];
   marcar(f, c, v); pintar();

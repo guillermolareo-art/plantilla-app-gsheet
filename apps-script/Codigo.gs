@@ -122,7 +122,7 @@ function cambiar_(d) {
   const c = CONFIG.campos.filter(function (x) { return x.id === d.campo && x.tipo === 'sino'; })[0];
   if (!c) throw new Error('Campo no válido.');
   sh.getRange(d.fila, pos[c.id]).setValue(d.valor === true);
-  if (d.valor === true && c.excluye) sh.getRange(d.fila, pos[c.excluye]).setValue(false);
+  if (d.valor === true) [].concat(c.excluye || []).forEach(function (x) { sh.getRange(d.fila, pos[x]).setValue(false); });
 }
 function escribir_(sh, pos, fila, valores) {
   // Se convierten todos antes de escribir: si uno no es válido, no se guarda nada a medias.
